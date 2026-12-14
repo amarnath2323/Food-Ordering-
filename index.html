@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite Food Delivery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>QuickBite Food Delivery</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login / Register</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        {% if session.get("user") %}
+            <p class="welcome">Welcome, {{ session["user"] }}!</p>
+        {% endif %}
+
+        <h2>Available Food</h2>
+        <div class="food-list">
+            <div class="food">
+                <h3>Pizza</h3>
+                <p>Price: ₹150</p>
+                <button type="button">Order Now</button>
+            </div>
+            <div class="food">
+                <h3>Burger</h3>
+                <p>Price: ₹100</p>
+                <button type="button">Order Now</button>
+            </div>
+            <div class="food">
+                <h3>Biriyani</h3>
+                <p>Price: ₹180</p>
+                <button type="button">Order Now</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
